@@ -130,17 +130,19 @@ export function DownloadLibrary({ docs }: { docs: LibraryDoc[] }) {
             );
           })}
           {(group === "all" && !needle) && (
-            <motion.li key="drive" layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-              <Tilt className="group flex h-full flex-col overflow-hidden rounded-panel border border-white/15 bg-gradient-to-br from-[#1a2b4a] via-[#122039] to-[#0b1526] p-6">
-                <span className="grid size-16 place-items-center rounded-2xl bg-white shadow-float transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
-                  <DriveGlyph className="w-9" />
+            <motion.li key="drive" layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="col-span-full">
+              <div className="group flex flex-col gap-5 overflow-hidden rounded-panel border border-white/15 bg-gradient-to-br from-[#1a2b4a] via-[#122039] to-[#0b1526] p-5 sm:flex-row sm:items-center sm:gap-6 sm:px-7 sm:py-5">
+                <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-white shadow-float transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110">
+                  <DriveGlyph className="w-8" />
                 </span>
-                <h3 className="mt-6 text-[1.2rem] leading-snug tracking-snug">Everything in Google Drive</h3>
-                <p className="mt-2 text-[14.5px] leading-relaxed">All documents, source files and data in one shared folder. It uses the same access password.</p>
-                <DriveButton className={cn(btn, "mt-auto w-max")} aria-label="Open the research drive (password)">
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-[1.2rem] leading-snug tracking-snug">Everything in Google Drive</h3>
+                  <p className="mt-1 text-[14.5px] leading-relaxed">All documents, source files and data in one shared folder. It uses the same access password.</p>
+                </div>
+                <DriveButton className={cn(btn, "w-max")} aria-label="Open the research drive (password)">
                   Open drive <ArrowUpRight className="size-[17px]" />
                 </DriveButton>
-              </Tilt>
+              </div>
             </motion.li>
           )}
         </AnimatePresence>

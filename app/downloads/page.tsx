@@ -7,7 +7,7 @@ import { GROUP_LABEL, resolveDownloads } from "@/lib/downloads";
 
 export const metadata: Metadata = {
   title: "Downloads",
-  description: "Thesis and commercial proposals, thesis draft, thesis book, IEEE publication, presentation decks and the shared research drive.",
+  description: "Thesis and commercial proposals, the thesis proposal as editable Google Docs files, thesis draft, thesis book, IEEE publication, presentation decks and the shared research drive.",
 };
 
 function totalSize(sizes: (string | null)[]) {
@@ -22,7 +22,11 @@ function totalSize(sizes: (string | null)[]) {
 export default function DownloadsPage() {
   const docs = resolveDownloads().map((d) => ({ ...d, groupLabel: GROUP_LABEL[d.group] }));
   const ready = docs.filter((d) => d.href);
-  const pdfs = ready.filter((d) => d.ext === "PDF").length;
+  const formats = ["PDF", "DOCX", "PPTX"]
+    .map((x) => [x, ready.filter((d) => d.ext === x).length] as const)
+    .filter(([, c]) => c > 0)
+    .map(([x, c]) => `${c} ${x}`)
+    .join(" · ");
 
   return (
     <>
@@ -31,11 +35,11 @@ export default function DownloadsPage() {
         <div className="container">
           <h1 className="h1">Every document behind the work</h1>
           <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
-            <p className="lead sm:text-xl">The thesis, the book, both proposals, the IEEE paper and the two animated decks, in their final versions, plus the shared drive.</p>
+            <p className="lead sm:text-xl">The thesis, the book, both proposals, the IEEE paper and the two animated decks, in their final versions, the proposal as editable Google Docs files, plus the shared drive.</p>
             <dl className="glass grid grid-cols-3 divide-x divide-white/10 rounded-2xl">
               {[
                 ["Documents", String(ready.length)],
-                ["Formats", `${pdfs} PDF · ${ready.length - pdfs} PPTX`],
+                ["Formats", formats],
                 ["Total size", totalSize(ready.map((d) => d.size))],
               ].map(([k, v]) => (
                 <div key={k} className="px-3.5 py-3.5 sm:px-5 sm:py-4">

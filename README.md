@@ -36,8 +36,7 @@ Put each file in `public/downloads/` using exactly these names, then rebuild. Ea
 | Thesis draft | `thesis-draft.pdf` or `thesis-draft.docx` |
 | Thesis book | `thesis-book.pdf` |
 | IEEE publication | `ieee-publication.pdf` |
-| Presentation: IoT charging infrastructure | `presentation-iot-charging-infrastructure.pptx` (or `.pdf`) |
-| Presentation: Bangladesh solar EV blueprint | `presentation-solar-ev-blueprint.pptx` (or `.pdf`) |
+| Presentation: IoT-enabled solar EV charging infrastructure (research and business case, one deck) | `presentation-solar-ev-charging-bangladesh.pptx` (or `.pdf`) |
 
 The "Visit link" card points to the Google Drive folder set in `lib/data.ts` (`SITE.drive`).
 

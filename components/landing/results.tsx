@@ -282,7 +282,7 @@ export function DocsCta() {
             <h2 id="docs-h" className="h2">
               Every document in one place
             </h2>
-            <p className="lead mt-5">The thesis, the book, the IEEE paper, two proposals and two decks. Every file is checked against its format rules and rebuilt from one model. Downloads and the shared drive use the same access password.</p>
+            <p className="lead mt-5">The thesis, the book, the IEEE paper, two proposals and one deck. Every file is checked against its format rules and rebuilt from one model. Downloads and the shared drive use the same access password.</p>
           </div>
           <div className="flex flex-wrap gap-4 lg:justify-end">
             <Link href="/downloads" className="inline-flex h-14 items-center gap-2.5 rounded-full bg-helios px-8 text-base font-semibold text-navy-900 transition-colors hover:bg-helios-300">
